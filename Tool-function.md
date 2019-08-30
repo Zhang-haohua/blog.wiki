@@ -1,5 +1,6 @@
-功能函数:
-1.千位符:
+### 功能函数:
+千位符
+1. 循环查找方式:
 ```
 function formatNumber(value) { 
     value = value.toString();  
@@ -13,4 +14,15 @@ function formatNumber(value) {
 	    }
     }  
 }
+```
+1. 正则方式:
+```
+"15000000".split("").reverse().join("").replace(/(\d{3})/g, "$1,").split("").reverse().join("");
+"115000000".split("").reverse().join("").replace(/(\d{3})(?=[^$])/g, "$1,").split("").reverse().join("");
+var str = '123123211312.333123'.replace(/(?=(?!^)(?:\d{3})+(?:\.|$))(\d{3}(\.\d+$)?)/g,',$1'); 
+```
+1. toLocaleString函数:
+```
+15000000..toLocaleString() //15,000,000"
+15000000.12.toLocaleString() //"15,000,000.12"
 ```
