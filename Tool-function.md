@@ -26,3 +26,54 @@ var str = '123123211312.333123'.replace(/(?=(?!^)(?:\d{3})+(?:\.|$))(\d{3}(\.\d+
 15000000..toLocaleString() //15,000,000"
 15000000.12.toLocaleString() //"15,000,000.12"
 ```
+
+格式化时间:
+```
+function formatTime(time){
+  // 正确时区const nowTime = moment(new Date()).utc().utcOffset(8).format('YYYY-MM-DD HH:mm:ss');
+  const nowTime = moment(new Date());
+  const Time = moment(time);
+  const startOfWeek = moment().startOf('week'); // 本周一0点
+  const startOfYesterday = moment().startOf('day').subtract(1, 'days');// 昨日0点
+  const endOfYesterday = moment().endOf('day').subtract(1, 'days');// 昨日23:59点前
+  const TimeYear = Time.get('year');// 参数的年份
+  const nowTimeYear = moment().year(moment().year()).startOf('year').get('year');// 本年
+  let displayTime = '';
+  if (TimeYear === nowTimeYear) { // 同年
+    if(moment(Time - startOfWeek).valueOf() < 0){// 本周前
+      displayTime = moment(Time).format('MM-DD HH:mm');
+    }
+    else if(moment(Time - startOfYesterday).valueOf() < 0 && moment(Time - startOfWeek).valueOf() >= 0){// 本周内昨日之前
+      displayTime = moment(Time).format('dddd HH:mm');
+    }
+    else if(moment(Time - startOfYesterday).valueOf() >= 0 && moment(Time - endOfYesterday).valueOf() < 0 && moment(Time - startOfWeek).valueOf() >= 0){// 昨日内
+      displayTime = Time.format('昨天 HH:mm');
+    }
+    else if(moment(Time - endOfYesterday).valueOf() >= 0 && moment(Time - startOfWeek).valueOf() >= 0){// 今天内
+      const timedistance = moment(nowTime - Time).utc();
+      const hour = timedistance.get('hour');
+      const minute = timedistance.get('minute');
+      if(hour >= 1){// 一小时前
+        displayTime = moment(Time).format('今天 HH:mm');
+      }
+      else if(hour < 1 && minute >= 1){// N分钟前
+        displayTime = moment(Time).format(`${minute} 分钟前`);
+      }
+      else {
+        displayTime = moment(Time).format('刚刚');
+      }
+    }
+  }
+  else {
+    displayTime = moment(Time).format('YYYY-MM-DD HH:mm')
+  }
+  return displayTime;
+};
+```
+
+判断空对象,空数组,null:
+```
+function isEmpty(obj){
+  return JSON.stringify(obj) === '{}' || JSON.stringify(obj) === '[]' || obj === undefined || obj === 'undefined' || obj === '' || obj === '-' || obj === null
+};
+```
