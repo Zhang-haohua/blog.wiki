@@ -1,5 +1,6 @@
 功能函数:
 1.千位符:
+```
 function formatNumber(value) { 
     value = value.toString();  
     if ( value.indexOf('.') > -1 ) {
@@ -12,3 +13,4 @@ function formatNumber(value) {
 	    }
     }  
 }
+```
