@@ -1,5 +1,5 @@
 ### 功能函数:
-千位符
+* #### 千位符
 1. 循环查找方式:
 ```
 function formatNumber(value) { 
@@ -27,7 +27,7 @@ var str = '123123211312.333123'.replace(/(?=(?!^)(?:\d{3})+(?:\.|$))(\d{3}(\.\d+
 15000000.12.toLocaleString() //"15,000,000.12"
 ```
 
-格式化时间:
+* #### 格式化时间:
 ```
 function formatTime(time){
   // 正确时区const nowTime = moment(new Date()).utc().utcOffset(8).format('YYYY-MM-DD HH:mm:ss');
@@ -71,9 +71,21 @@ function formatTime(time){
 };
 ```
 
-判断空对象,空数组,null:
+* #### 判断空对象,空数组,null:
 ```
 function isEmpty(obj){
   return JSON.stringify(obj) === '{}' || JSON.stringify(obj) === '[]' || obj === undefined || obj === 'undefined' || obj === '' || obj === '-' || obj === null
 };
+```
+
+* #### 用于计算在某宽度下,文本的高度,使用场景:单行或多行省略,多行显示或隐藏
+```
+function calculateHeight (ele) {
+    $('body').append('<div id="Test" style="padding:0;border:0;height:auto;width:auto;position:absolute;display:none;"></div>');
+    var longString = ele.text();
+    var eleWidth = ele.innerWidth();
+    var eleHeight = $('#Test').html(longString).css({'width':eleWidth,'font-size': '12px','line-height': '17px'}).height();
+    $('body').remove('#Test'); 
+    return eleHeight;
+}
 ```
