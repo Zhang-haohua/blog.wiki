@@ -89,3 +89,25 @@ function calculateHeight (ele) {
     return eleHeight;
 }
 ```
+
+* #### 处理单行或者多行文本的省略号问题,使用场景:单行或多行省略,多行显示或隐藏
+```
+function clamp(ele,lineClamp){//lineClamp是行数,超过lineClamp就省略号处理
+    ele.each(function(){
+        var content = $(this).attr('data-title');//data-title需要原始文本
+        $(this).html(content);//初始化最开始文本
+        $(this).css('height','');//清空js渲染的高度
+        var lineHeight = parseInt($(this).css('line-height'));//行高,即每行的高度
+        if($(this).height() > lineClamp*lineHeight){//排除不需要省略号的情况
+            for(i=0; i < content.length; i++) {
+                $(this).html(content.substr(0, i));//从0开始添加字符串
+                if($(this).height() > lineClamp*lineHeight){
+                    $(this).css({'height':lineClamp*lineHeight + 'px','overflow':'hidden'});
+                    $(this).html(content.substr(0, i-3) + '...');
+                    break;
+                }
+            }
+        }
+    });
+}
+```
