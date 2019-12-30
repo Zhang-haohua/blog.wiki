@@ -111,3 +111,18 @@ function clamp(ele,lineClamp){//lineClamp是行数,超过lineClamp就省略号�
     });
 }
 ```
+
+* #### 复制文本功能:当 textarea 或文本类型的 input 元素中的文本被选择（标记）时，会发生 select 事件。
+select() 方法触发 select 事件，或规定当发生 select 事件时运行的函数。
+```
+function copyUrl(_this) {//参数必须为jq选择器
+  let Url2 = _this.find('.copybox');
+  Url2.select();
+  try {
+    document.execCommand("Copy");
+    alert("分享链接已复制到剪贴板！");
+  } catch (e) {
+    alert("请按ctrl+v手工复制链接");
+  }
+}
+```
