@@ -90,7 +90,8 @@ function calculateHeight (ele) {
 }
 可参考:
 1. https://juejin.im/post/5dc15b35f265da4d432a3d10;
-1. http://www.jq22.com/jquery-info8977
+2. http://www.jq22.com/jquery-info8977
+3.https://www.w3h5.com/post/54.html
 ```
 
 * #### 处理单行或者多行文本的省略号问题,使用场景:单行或多行省略,多行显示或隐藏
