@@ -88,6 +88,28 @@ function calculateHeight (ele) {
     $('body').remove('#Test'); 
     return eleHeight;
 }
+### 进阶版:
+function calculateHeight(ele) {
+  var lines = ele.data('line');//超过几行隐藏
+  $('body').append('<div id="Test" style="padding:0;border:0;height:auto;width:auto;position:absolute;display:none;"></div><div id="line-clamp" style="overflow: hidden;text-overflow: ellipsis;display: -webkit-box;-webkit-line-clamp: ' + lines + ';-webkit-box-orient: vertical;"></div>');
+  var longString = ele.text();
+  var eleWidth = ele.innerWidth();
+  var fontSize = ele.css('font-size');
+  var lineHeight = ele.css('line-height');
+  var eleHeight = $('#Test').html(longString).css({
+    'width': eleWidth,
+    'font-size': fontSize,
+    'line-height': lineHeight
+  }).height();
+  var eleLineClampHeight = $('#line-clamp').html(longString).css({
+    'width': eleWidth,
+    'font-size': fontSize,
+    'line-height': lineHeight
+  }).height();
+  $('#Test').remove();
+  $('#line-clamp').remove();
+  return eleHeight <= eleLineClampHeight && lines;//判断是否需要处理显示省略号提示框
+}
 可参考:
 1. https://juejin.im/post/5dc15b35f265da4d432a3d10;
 2. http://www.jq22.com/jquery-info8977
@@ -130,4 +152,48 @@ function copyUrl(_this) {//参数必须为jq选择器
     alert("请按ctrl+v手工复制链接");
   }
 }
+```
+
+* #### 图片加载:当 图片加载失败显示默认图片或者其他图片时可用,此方法得在window的load内调用
+```
+var loadImg = function loadImg() {
+  var wrapper = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'body';
+  $(wrapper).find('.icon-load-check').each(function (index, img) {
+    var $img = $(img);
+    var className = $img.data('rel');
+    var hasImg = $img.data('hasimg');
+    var hasClass = $img.data('hasclass');
+
+    if (wrapper === 'body') {//判断是否是异步加载的图片
+      if (!hasImg || hasImg && (!this.complete || typeof this.naturalWidth == "undefined" || this.naturalWidth == 0)) {
+        if (hasClass) {
+          $img.hide();
+          $img.siblings('.' + className).show();
+        } else {
+          $img.siblings('.' + className).hide();
+          $img.show().attr("src", '../public/web/assets/Bitmap@2x.png');
+        }
+      }
+    } else {
+      if (!hasImg) {
+        $img.hide();
+        $img.siblings('.' + className).show();
+      }
+
+      if (!hasClass) {
+        $img.siblings('.' + className).hide();
+        $img.show().attr("src", '../public/web/assets/Bitmap@2x.png');
+      }
+
+      $img.on('error', function () {
+        if (hasClass) {
+          $img.hide();
+          $img.siblings('.' + className).show();
+        } else {
+          $(this).attr("src", '../public/web/assets/Bitmap@2x.png');
+        }
+      });
+    }
+  });
+};
 ```
